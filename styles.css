@@ -207,3 +207,5 @@ section#hero:has(.hero-fasada) .hero-shade{background:linear-gradient(90deg,#061
 }
 @media(min-width:901px){.step-copy{padding-left:13px!important;padding-right:4px!important}}
 @media(min-width:1600px){.step-copy{padding-left:10px!important;padding-right:2px!important}.step-copy p{font-size:9.6px!important;letter-spacing:-.1px}}
+/* lichý počet údajů: poslední přes celou šířku, ať nezůstane díra */
+.trust-facts div:last-child:nth-child(odd){grid-column:1/-1}

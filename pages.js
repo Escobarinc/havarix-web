@@ -96,7 +96,7 @@ function certBlock() {
   return `<section class="trust-band"><div class="trust">
     <div class="trust-media"><a class="trust-cert" href="assets/autorizace/certifikat-wta-00044.jpg" data-lightbox aria-label="Zobrazit certifikát o autorizaci v plné velikosti"><img src="assets/autorizace/certifikat-wta-00044-nahled.jpg" width="520" height="735" alt="Certifikát o autorizaci WTA CZ č. 00044 – Mgr. Lukáš Pečenka, DiS." loading="lazy"><span class="trust-zoom">Zobrazit certifikát</span></a><img class="trust-stamp" src="assets/autorizace/razitko-wta-00044.webp" width="620" height="620" alt="Autorizační razítko WTA CZ č. 00044" loading="lazy"></div>
     <div class="trust-text"><p class="trust-kicker">Odbornost a autorizace</p><h2>Autorizovaný odborník WTA CZ pro sanace zděných staveb proti vlhkosti</h2><p>Mgr. Lukáš Pečenka, DiS., je jedním z mála autorizovaných odborníků Vědeckotechnické společnosti pro sanace staveb a péči o památky (WTA CZ).</p>
-     <dl class="trust-facts"><div><dt>Číslo autorizace</dt><dd>00044</dd></div><div><dt>Platnost</dt><dd>do 31. 12. 2028</dd></div><div><dt>Obor</dt><dd>Sanace zděných staveb proti vlhkosti</dd></div><div><dt>Razítko</dt><dd>Oprávnění užívat autorizační razítko WTA CZ</dd></div></dl>
+     <dl class="trust-facts"><div><dt>Číslo autorizace</dt><dd>00044</dd></div><div><dt>Obor</dt><dd>Sanace zděných staveb proti vlhkosti</dd></div><div><dt>Razítko</dt><dd>Oprávnění užívat autorizační razítko WTA CZ</dd></div></dl>
      <div class="trust-actions"><a class="trust-show" href="assets/autorizace/certifikat-wta-00044.jpg" data-lightbox>Zobrazit certifikát</a></div></div>
    </div></section>`;
 }
@@ -134,7 +134,7 @@ const PAGES = {
 
   kontakt: {name:'Kontakt', render: () =>
     `<section class="page-hero hero-contact"><img src="${IMG}hero-kontakt.jpg" alt="Technik HAVARIX s vlhkoměrem" fetchpriority="high"><div class="page-hero-inner"><h1 class="underlined">Jsme připraveni pomoci.</h1>
-      <form class="contact-card" id="contact-form" novalidate><div class="form-field"><label for="person">Jméno</label><input id="person" name="person" autocomplete="name" required maxlength="80" placeholder="Vaše jméno"></div><div class="form-field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="24" placeholder="Vaše telefonní číslo"></div><div class="form-field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Vaše e-mailová adresa"></div><div class="form-field"><label for="description">Co se stalo?</label><textarea id="description" name="description" required minlength="12" maxlength="2000" placeholder="Stručně popište situaci (např. prasklé potrubí, vytopený byt, vlhkost ve zdech apod.)"></textarea></div><button class="primary-link wide" type="submit">Odeslat poptávku ${arrow}</button><p class="form-hint">Testovací verze – odesílání se napojí v dalším kroku.</p><p class="message" id="form-message" role="status"></p></form></div></section>` +
+      <form class="contact-card" id="contact-form" novalidate><input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="form-field"><label for="person">Jméno</label><input id="person" name="person" autocomplete="name" required maxlength="80" placeholder="Vaše jméno"></div><div class="form-field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="24" placeholder="Vaše telefonní číslo"></div><div class="form-field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="Vaše e-mailová adresa"></div><div class="form-field"><label for="description">Co se stalo?</label><textarea id="description" name="description" required minlength="12" maxlength="2000" placeholder="Stručně popište situaci (např. prasklé potrubí, vytopený byt, vlhkost ve zdech apod.)"></textarea></div><button class="primary-link wide" type="submit">Odeslat poptávku ${arrow}</button><p class="form-hint">${window.HavarixStore.TEST ? 'Testovací verze – e-maily se začnou posílat po spuštění webu.' : 'Na váš e-mail hned pošleme potvrzení.'}</p><p class="message" id="form-message" role="status"></p></form></div></section>` +
     `<section class="page-section dark" id="page-details">${iconCards([
       ['phone', 'Zavolejte nám', `<a class="big-tel" href="tel:${TEL}">${TEL_TXT}</a><br>Rádi s vámi situaci ihned probereme a poradíme s dalším postupem.`],
       ['mail', 'Napište nám', 'Pošlete nám informace o vašem problému a co nejdříve se vám ozveme.'],
@@ -227,12 +227,25 @@ function initAdvice() {
   search();
 }
 
+/* společné odeslání všech tří formulářů a hláška pro zákazníka */
+async function sendForm(form, msg, data, onOk, files) {
+  const btn = form.querySelector('button[type=submit]'); if (btn.disabled) return;
+  btn.disabled = true; msg.textContent = 'Odesílám…';
+  const r = await window.HavarixStore.send(data, files);
+  btn.disabled = false;
+  msg.textContent = !r.ok ? `${r.error || 'Odeslání se nepodařilo.'} Můžete nám i zavolat: ${TEL_TXT}.`
+    : r.test ? 'Testovací režim: poptávka se uložila jen v tomto prohlížeči, e-maily se zatím neposílají.'
+    : 'Děkujeme, přijali jsme to a ozveme se vám.' + (r.confirmed ? ' Potvrzení jsme poslali na váš e-mail.' : '');
+  if (r.ok) onOk();
+}
+
 function initContact() {
   const form = document.getElementById('contact-form'), msg = document.getElementById('form-message');
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    msg.textContent = 'Děkujeme. V testovací verzi se poptávka zatím nikam neodesílá.';
+    const fd = new FormData(form);
+    sendForm(form, msg, {type:'kontakt', itemName:'Zpráva z webu', name: fd.get('person'), phone: fd.get('phone'), email: fd.get('email'), desc: fd.get('description'), web: fd.get('web')}, () => form.reset());
   });
 }
 
@@ -312,15 +325,15 @@ function renderItem() {
     <div class="item-info"><span class="item-cat light">${ic(cat.icon)}${esc(cat.name)}</span><h1>${esc(it.name)}</h1><p class="item-short">${esc(it.short)}</p>
       <div class="price-box"><h2>Ceník pronájmu</h2>${anyPrice ? `<table class="price-table"><thead><tr><th>Délka pronájmu</th><th>bez DPH / den</th><th>s DPH / den</th></tr></thead><tbody>${tiers.map(t => `<tr><td>${S.tierLabel(t)}</td><td>${t.price == null ? 'na dotaz' : S.fmt(t.price)}</td><td>${t.price == null ? '–' : S.fmt(S.withVat(t.price, d))}</td></tr>`).join('')}</tbody></table>` : '<p class="price-ask big">Cena na dotaz</p><p class="muted">Cenu vám rádi sdělíme podle délky pronájmu.</p>'}
       ${it.deposit != null ? `<p class="deposit">${ic('shield')}Vratná kauce: <b>${S.fmt(it.deposit)}</b></p>` : ''}${it.count != null ? `<p class="deposit">${ic('list')}Počet kusů k dispozici: <b>${it.count}</b></p>` : ''}</div>
-      <a class="primary-link wide big" href="#poptavka">Poptat tento stroj ${arrow}</a></div></div></section>
+      <a class="primary-link wide big" href="#poptavka">${it.category === 'prislusenstvi' ? 'Poptat pronájem' : 'Poptat tento stroj'} ${arrow}</a></div></div></section>
     <section class="page-section alt"><div class="item-details">${it.description ? `<div><h2>Popis</h2><p class="item-desc">${esc(it.description)}</p></div>` : ''}${it.params && it.params.length ? `<div><h2>Technické parametry</h2><table class="param-table"><tbody>${it.params.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div></section>
-    <section class="page-section dark" id="poptavka"><div class="inquiry-layout"><form class="contact-card inquiry" id="inquiry-form" novalidate><h2>Poptávka: ${esc(it.name)}</h2><p class="form-hint">Nezávazná poptávka. Ozveme se vám s potvrzením dostupnosti a ceny.</p>
+    <section class="page-section dark" id="poptavka"><div class="inquiry-layout"><form class="contact-card inquiry" id="inquiry-form" novalidate><input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><h2>Poptávka: ${esc(it.name)}</h2><p class="form-hint">Nezávazná poptávka. Ozveme se vám s potvrzením dostupnosti a ceny.</p>
       <div class="form-row"><div class="form-field"><label for="q-from">Půjčit od</label><input type="date" id="q-from" name="from" required></div><div class="form-field"><label for="q-to">Vrátit do</label><input type="date" id="q-to" name="to" required></div><div class="form-field small"><label for="q-count">Počet kusů</label><input type="number" id="q-count" name="count" min="1" ${it.count ? `max="${it.count}"` : ''} value="1" required></div></div>
       <fieldset class="form-field"><legend>Převzetí</legend><div class="radio-row"><label><input type="radio" name="delivery" value="Osobní odběr" checked> Osobní odběr</label><label><input type="radio" name="delivery" value="Doprava na místo"> Doprava na místo</label></div></fieldset>
       <div class="form-field" id="q-address-wrap" hidden><label for="q-address">Adresa místa</label><input id="q-address" name="address" autocomplete="street-address" maxlength="200"></div>
       <fieldset class="form-field"><legend>Doplňkové služby</legend><div class="check-grid">${d.services.map(sv => `<label><input type="checkbox" name="services" value="${esc(sv.name)}"> ${esc(sv.name)}</label>`).join('')}</div></fieldset>
       <div class="form-row"><div class="form-field"><label for="q-name">Jméno</label><input id="q-name" name="name" autocomplete="name" required maxlength="80"></div><div class="form-field"><label for="q-phone">Telefon</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="24"></div></div>
-      <div class="form-row"><div class="form-field"><label for="q-email">E-mail</label><input id="q-email" name="email" type="email" autocomplete="email" maxlength="120"></div><div class="form-field"><label for="q-company">Firma / IČO <small>(nepovinné)</small></label><input id="q-company" name="company" autocomplete="organization" maxlength="120"></div></div>
+      <div class="form-row"><div class="form-field"><label for="q-email">E-mail</label><input id="q-email" name="email" type="email" autocomplete="email" required maxlength="120"></div><div class="form-field"><label for="q-company">Firma / IČO <small>(nepovinné)</small></label><input id="q-company" name="company" autocomplete="organization" maxlength="120"></div></div>
       <div class="form-field"><label for="q-note">Poznámka</label><textarea id="q-note" name="note" maxlength="1500" placeholder="Např. co se stalo, jak velký je prostor…"></textarea></div>
       <label class="consent"><input type="checkbox" name="consent" required> Souhlasím se zpracováním osobních údajů pro vyřízení poptávky.</label>
       <button class="primary-link wide" type="submit">Odeslat poptávku ${arrow}</button><p class="message" id="q-message" role="status"></p></form>
@@ -352,9 +365,7 @@ function initItem() {
     if (from.value && to.value && days() === 0) { to.setCustomValidity('Datum vrácení musí být stejné nebo pozdější než datum půjčení.'); } else to.setCustomValidity('');
     if (!f.reportValidity()) return;
     const fd = new FormData(f);
-    const ok = S.addInquiry({itemId: it.id, itemName: it.name, from: fd.get('from'), to: fd.get('to'), days: days(), count: +fd.get('count'), delivery: fd.get('delivery'), address: fd.get('address') || '', services: fd.getAll('services'), name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email') || '', company: fd.get('company') || '', note: fd.get('note') || ''});
-    msg.textContent = ok ? 'Děkujeme, poptávka je uložená. (Testovací režim: zatím se ukládá jen v tomto prohlížeči a uvidíte ji v administraci.)' : 'Poptávku se nepodařilo uložit. Zkuste to prosím znovu.';
-    if (ok) { f.reset(); estimate(); }
+    sendForm(f, msg, {type:'pujcovna', web: fd.get('web'), itemId: it.id, itemName: it.name, from: fd.get('from'), to: fd.get('to'), days: days(), count: +fd.get('count'), delivery: fd.get('delivery'), address: fd.get('address') || '', services: fd.getAll('services'), name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email') || '', company: fd.get('company') || '', note: fd.get('note') || ''}, () => { f.reset(); document.getElementById('q-address-wrap').hidden = true; f.address.required = false; estimate(); });
   });
 }
 
@@ -437,7 +448,8 @@ function initResim() {
     if (r.script) body += `<div class="rc-script"><b>Co říct do telefonu</b><p>${r.script}</p></div>`;
     if (r.checks) body += `<div class="rc-checks"><p>Odškrtněte, co máte hotové:</p>${r.checks.map((c, k) => `<label><input type="checkbox" data-check="${cur}-${k}"${done[cur + '-' + k] ? ' checked' : ''}><span>${c}</span></label>`).join('')}</div>`;
     if (r.call) body += `<a class="rc-call" href="tel:${TEL}">${ic('phone')}<span><small>Zavolejte HAVARIX</small>${TEL_TXT}</span></a><p class="rc-or">nebo vyplňte formulář:</p>`;
-    if (r.form) body += `<form class="rc-form" id="resim-form" novalidate><div class="form-row"><div class="form-field"><label for="r-name">Jméno</label><input id="r-name" name="name" autocomplete="name" required maxlength="80"></div><div class="form-field"><label for="r-phone">Telefon</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="24"></div></div>
+    if (r.form) body += `<form class="rc-form" id="resim-form" novalidate><input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="form-row"><div class="form-field"><label for="r-name">Jméno</label><input id="r-name" name="name" autocomplete="name" required maxlength="80"></div><div class="form-field"><label for="r-phone">Telefon</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="24"></div></div>
+      <div class="form-field"><label for="r-email">E-mail <small>(nepovinné, pošleme vám potvrzení)</small></label><input id="r-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
       <div class="form-field"><label for="r-address">Adresa havárie</label><input id="r-address" name="address" autocomplete="street-address" required maxlength="200"></div>
       <div class="form-field"><label for="r-desc">Co se stalo?</label><textarea id="r-desc" name="desc" required minlength="8" maxlength="1500" placeholder="Např. prasklé potrubí v koupelně, voda v obýváku a ve sklepě…"></textarea></div>
       <div class="form-row"><div class="form-field"><label for="r-claim">Číslo škodní události <small>(nepovinné)</small></label><input id="r-claim" name="claim" maxlength="60"></div><div class="form-field"><label for="r-photos">Fotky <small>(nepovinné)</small></label><input id="r-photos" name="photos" type="file" accept="image/*" multiple></div></div>
@@ -456,9 +468,7 @@ function initResim() {
       e.preventDefault(); if (!f.reportValidity()) return;
       const fd = new FormData(f), photos = [...f.photos.files].map(x => x.name);
       const steps = RESIM.slice(0, 5).map((x, i) => `${stepDone(i) ? '✓' : '–'} ${x.title}`);
-      const ok = window.HavarixStore.addInquiry({type:'havarie', itemName:'Nahlášení havárie', name: fd.get('name'), phone: fd.get('phone'), address: fd.get('address'), desc: fd.get('desc'), claim: fd.get('claim') || '', photos, steps});
-      document.getElementById('r-msg').textContent = ok ? 'Děkujeme, nahlášení je odeslané. Ozveme se vám co nejdříve. (Testovací režim: zatím se ukládá jen v tomto prohlížeči a je vidět v administraci.)' : 'Nahlášení se nepodařilo uložit, zkuste to prosím znovu.';
-      if (ok) { done[cur + '-x'] = true; f.querySelector('button[type=submit]').disabled = true; nav.querySelectorAll('button')[cur].classList.add('done'); store(); }
+      sendForm(f, document.getElementById('r-msg'), {type:'havarie', web: fd.get('web'), email: fd.get('email') || '', itemName:'Nahlášení havárie', name: fd.get('name'), phone: fd.get('phone'), address: fd.get('address'), desc: fd.get('desc'), claim: fd.get('claim') || '', photos, steps}, () => { done[cur + '-x'] = true; f.querySelector('button[type=submit]').disabled = true; nav.querySelectorAll('button')[cur].classList.add('done'); store(); }, [...f.photos.files]);
     });
   }
   nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { cur = +b.dataset.go; draw(true); }));

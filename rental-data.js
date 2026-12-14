@@ -2,7 +2,7 @@
    Stroje a parametry: podklady od L. Pečenky (29. 10. 2026) a technické listy výrobce Master.
    Fotky strojů: složka FOTKY PUJCOVNA (7. 11. 2026). Ceny a počty kusů zatím nedodány → null = „cena na dotaz“. Stroje „do budoucna“ jsou skryté (active:false). */
 window.HAVARIX_RENTAL_DEFAULT = {
-  version: 2,
+  version: 3,
   vatRate: 21,
   categories: [
     {id:'odvlhcovace', name:'Odvlhčovače a vysoušeče', icon:'drop', intro:'Kondenzační a adsorpční odvlhčovače pro vysoušení po vytopení a havárii vody.'},
@@ -44,6 +44,26 @@ window.HAVARIX_RENTAL_DEFAULT = {
      description:'Hadice pro vedení vzduchu od ventilátoru Master BLM 4800 do míst, kam se ventilátor nevejde.',
      params:[['Průměr','25 cm'],['Délka','7,6 m'],['Materiál','pružné PVC'],['Kompatibilita','ventilátor Master BLM 4800'],['Kód','4515.559']],
      prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/hadice-blm-4800.webp']},
+    {id:'prodluzovaci-kabel-10m', added:3, name:'Prodlužovací kabel 230 V – 10 m', category:'prislusenstvi', active:true, count:null, deposit:null,
+     short:'Černý prodlužovací kabel na 230 V, délka 10 metrů.',
+     description:'Prodlužovací kabel pro připojení odvlhčovačů, ventilátorů a další techniky tam, kde není zásuvka po ruce.',
+     params:[['Délka','10 m'],['Napětí','230 V'],['Barva','černá']],
+     prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/prodluzovaci-kabel-230v.webp']},
+    {id:'prodluzovaci-kabel-20m', added:3, name:'Prodlužovací kabel 230 V – 20 m', category:'prislusenstvi', active:true, count:null, deposit:null,
+     short:'Černý prodlužovací kabel na 230 V, délka 20 metrů.',
+     description:'Prodlužovací kabel pro připojení odvlhčovačů, ventilátorů a další techniky tam, kde není zásuvka po ruce.',
+     params:[['Délka','20 m'],['Napětí','230 V'],['Barva','černá']],
+     prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/prodluzovaci-kabel-230v.webp']},
+    {id:'prodluzovaci-kabel-25m', added:3, name:'Prodlužovací kabel 230 V – 25 m', category:'prislusenstvi', active:true, count:null, deposit:null,
+     short:'Černý prodlužovací kabel na 230 V, délka 25 metrů.',
+     description:'Prodlužovací kabel pro připojení odvlhčovačů, ventilátorů a další techniky tam, kde není zásuvka po ruce.',
+     params:[['Délka','25 m'],['Napětí','230 V'],['Barva','černá']],
+     prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/prodluzovaci-kabel-230v.webp']},
+    {id:'vzduchova-trubice', added:3, name:'Vzduchová trubice', category:'prislusenstvi', active:true, count:null, deposit:null,
+     short:'Černá ohebná trubice pro vedení vzduchu k vysoušecí technice.',
+     description:'Ohebná trubice, která přivede nebo odvede vzduch tam, kam se technika nevejde.',
+     params:[['Barva','černá']],
+     prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/vzduchova-trubice.webp']},
     /* --- technika do budoucna: skrytá, zapne se v administraci --- */
     {id:'corroventa-t2', name:'Tlaková turbína Corroventa T2 Premium Line ES', category:'turbiny', active:false, count:3, deposit:null, short:'Tlaková turbína pro vysoušení podlahových souvrství, úsporná řada ES.', description:'', params:[], prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/corroventa-t2.webp']},
     {id:'corroventa-t4', name:'Tlaková turbína Corroventa T4 Premium Line ES', category:'turbiny', active:false, count:1, deposit:null, short:'Výkonnější tlaková turbína pro vysoušení podlahových souvrství, úsporná řada ES.', description:'', params:[], prices:[{from:1,to:10,price:null},{from:11,to:20,price:null},{from:21,to:30,price:null},{from:31,to:null,price:null}], photos:['assets/pujcovna/corroventa-t4.webp']},

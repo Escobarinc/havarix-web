@@ -75,7 +75,7 @@ function hero({photo, kicker, title, lead, cta, href = '#page-details', icon, ex
   return `<section class="page-hero ${cls}"><img src="${IMG}${photo}.jpg" alt="" fetchpriority="high"><div class="page-hero-inner">${before}${kicker ? `<p class="page-kicker">${kicker}</p>` : ''}<h1>${title}</h1>${lead ? `<p class="page-lead">${lead}</p>` : ''}${cta ? `<a class="primary-link" href="${href}">${icon ? ic(icon) : ''}${cta} ${arrow}</a>` : ''}${extra}</div></section>`;
 }
 function stepper(index) {
-  return `<nav class="stepper" aria-label="Postup v pěti krocích">${STEPS.map((s, i) => `<a class="${i < index ? 'done' : i === index ? 'current' : ''}" href="page.html?view=${s.id}"${i === index ? ' aria-current="step"' : ''}><span>${i < index ? ic('check') : String(i + 1).padStart(2, '0')}</span>${s.title}</a>`).join('')}</nav>`;
+  return `<nav class="stepper" aria-label="Postup v šesti krocích">${STEPS.map((s, i) => `<a class="${i < index ? 'done' : i === index ? 'current' : ''}" href="page.html?view=${s.id}"${i === index ? ' aria-current="step"' : ''}><span>${i < index ? ic('check') : String(i + 1).padStart(2, '0')}</span>${s.title}</a>`).join('')}</nav>`;
 }
 function stepNav(index) {
   const prev = STEPS[index - 1], next = STEPS[index + 1];
@@ -95,10 +95,9 @@ function callout(title = 'Nevíte, kde začít?', text = 'Krátký průvodce vá
 function certBlock() {
   return `<section class="trust-band"><div class="trust">
     <div class="trust-media"><a class="trust-cert" href="assets/autorizace/certifikat-wta-00044.jpg" data-lightbox aria-label="Zobrazit certifikát o autorizaci v plné velikosti"><img src="assets/autorizace/certifikat-wta-00044-nahled.jpg" width="520" height="735" alt="Certifikát o autorizaci WTA CZ č. 00044 – Mgr. Lukáš Pečenka, DiS." loading="lazy"><span class="trust-zoom">Zobrazit certifikát</span></a><img class="trust-stamp" src="assets/autorizace/razitko-wta-00044.webp" width="620" height="620" alt="Autorizační razítko WTA CZ č. 00044" loading="lazy"></div>
-    <div class="trust-text"><p class="trust-kicker">Ověřená odbornost</p><h2>Autorizovaný odborník WTA CZ pro sanace zděných staveb proti vlhkosti</h2><p>Mgr. Lukáš Pečenka, DiS., je jedním z mála autorizovaných odborníků Vědeckotechnické společnosti pro sanace staveb a péči o památky (WTA CZ). Autorizace je zapsaná ve veřejném seznamu – ověřit si ji může každý.</p>
+    <div class="trust-text"><p class="trust-kicker">Odbornost a autorizace</p><h2>Autorizovaný odborník WTA CZ pro sanace zděných staveb proti vlhkosti</h2><p>Mgr. Lukáš Pečenka, DiS., je jedním z mála autorizovaných odborníků Vědeckotechnické společnosti pro sanace staveb a péči o památky (WTA CZ).</p>
      <dl class="trust-facts"><div><dt>Číslo autorizace</dt><dd>00044</dd></div><div><dt>Platnost</dt><dd>do 31. 12. 2028</dd></div><div><dt>Obor</dt><dd>Sanace zděných staveb proti vlhkosti</dd></div><div><dt>Razítko</dt><dd>Oprávnění užívat autorizační razítko WTA CZ</dd></div></dl>
-     <div class="trust-actions"><a class="trust-verify" href="https://www.wta-international.org/fileadmin/user_upload/WTA-CZ/Z_2026_05_28_Seznam_osob_s_udelenou_autorizaci_pro_ZDIVO_28.5.2026.pdf" target="_blank" rel="noopener">Ověřte si nás v seznamu WTA CZ ↗</a><a class="trust-show" href="assets/autorizace/certifikat-wta-00044.jpg" data-lightbox>Zobrazit certifikát</a></div>
-     <p class="trust-note">Oficiální seznam osob s udělenou autorizací vede WTA CZ (PDF). Hledejte číslo 00044.</p></div>
+     <div class="trust-actions"><a class="trust-show" href="assets/autorizace/certifikat-wta-00044.jpg" data-lightbox>Zobrazit certifikát</a></div></div>
    </div></section>`;
 }
 function insuranceBox() {
